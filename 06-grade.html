@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Grade calculator</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+  input, button { font-size: 1rem; padding: 6px 10px; margin: 4px 2px; }
+</style>
+</head>
+<body>
+<h1>6. Grade calculator</h1>
+Name: <input type="text" id="name">
+Mark: <input type="number" id="mark">
+<button id="btn">Get grade</button>
+<p id="out"></p>
+<a href="index.html">&larr; Home</a>
+
+<script>
+  function getGrade() {
+    const name = document.getElementById("name").value.trim();
+    const text = document.getElementById("mark").value;
+    const mark = Number(text);
+    const out = document.getElementById("out");
+
+    if (text === "" || isNaN(mark) || mark < 0 || mark > 100) {
+      out.textContent = "Please enter a mark between 0 and 100.";
+      return;
+    }
+    let grade;
+    if (mark >= 90) grade = "A";
+    else if (mark >= 80) grade = "B";
+    else if (mark >= 70) grade = "C";
+    else if (mark >= 60) grade = "D";
+    else grade = "F";
+
+    out.textContent = name + ": " + mark + " → " + grade;
+  }
+  document.getElementById("btn").addEventListener("click", getGrade);
+</script>
+</body>
+</html>

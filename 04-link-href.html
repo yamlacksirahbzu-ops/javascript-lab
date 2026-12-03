@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Read a link</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+  button { font-size: 1rem; padding: 6px 10px; margin: 4px 8px; }
+</style>
+</head>
+<body>
+<h1>4. Read a link</h1>
+<a id="mylink" href="https://act.edu.et/">Visit our college</a>
+<button id="btn">Show href</button>
+<p id="out"></p>
+<a href="index.html">&larr; Home</a>
+
+<script>
+  function showHref() {
+    const href = document.getElementById("mylink").getAttribute("href");
+    document.getElementById("out").textContent = href;
+  }
+  document.getElementById("btn").addEventListener("click", showHref);
+</script>
+</body>
+</html>

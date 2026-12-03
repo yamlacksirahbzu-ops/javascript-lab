@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Star triangle</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+  input, button { font-size: 1rem; padding: 6px 10px; margin: 4px 2px; }
+</style>
+</head>
+<body>
+<h1>7. Star triangle</h1>
+Rows: <input type="number" id="rows" min="1" value="4">
+<button id="btn">Draw</button>
+<pre id="out"></pre>
+<a href="index.html">&larr; Home</a>
+
+<script>
+  function draw() {
+    const rows = parseInt(document.getElementById("rows").value);
+    let text = "";
+    for (let i = 1; i <= rows; i++) {
+      text += "*".repeat(i) + "\n";
+    }
+    document.getElementById("out").textContent = text;
+  }
+  document.getElementById("btn").addEventListener("click", draw);
+</script>
+</body>
+</html>

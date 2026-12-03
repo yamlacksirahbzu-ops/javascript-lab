@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Day and time</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+</style>
+</head>
+<body>
+<h1>9. Day and time</h1>
+<p id="day"></p>
+<p id="time"></p>
+<a href="index.html">&larr; Home</a>
+
+<script>
+  const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+  function update() {
+    const now = new Date();
+    let h = now.getHours();
+    const ampm = h >= 12 ? "PM" : "AM";
+    h = h % 12;
+    if (h === 0) h = 12;
+    const m = now.getMinutes();
+    const s = now.getSeconds();
+
+    document.getElementById("day").textContent = "Today is: " + days[now.getDay()] + ".";
+    document.getElementById("time").textContent =
+      "Current time is: " + h + " " + ampm + " : " + m + " : " + s;
+  }
+  update();
+  setInterval(update, 1000);
+</script>
+</body>
+</html>

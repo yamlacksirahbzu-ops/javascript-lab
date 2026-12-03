@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Click counter</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+  button { font-size: 1rem; padding: 6px 12px; cursor: pointer; }
+  #count { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>1. Click counter</h1>
+<button id="btn">Click me</button>
+<p id="count">0</p>
+<a href="index.html">&larr; Home</a>
+
+<script>
+  let n = 0;
+  const p = document.getElementById("count");
+  document.getElementById("btn").addEventListener("click", function () {
+    n++;
+    p.textContent = n;
+    p.style.fontSize = (16 + n * 2) + "px"; // grows with the number
+  });
+</script>
+</body>
+</html>

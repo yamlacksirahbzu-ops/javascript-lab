@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Print the page</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+  button { font-size: 1rem; padding: 6px 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>8. Print the page</h1>
+<p>Some text to print. This is the content of the page that will be sent to the printer.</p>
+<button id="btn">Print this page</button>
+<br><a href="index.html">&larr; Home</a>
+
+<script>
+  function printPage() {
+    window.print();
+  }
+  document.getElementById("btn").addEventListener("click", printPage);
+</script>
+</body>
+</html>

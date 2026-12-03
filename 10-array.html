@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Add to an array</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+  input, button { font-size: 1rem; padding: 6px 10px; margin: 4px 2px; }
+</style>
+</head>
+<body>
+<h1>10. Add to an array</h1>
+<input type="text" id="val">
+<button id="add">Add</button>
+<button id="show">Display</button>
+<div id="out"></div>
+<a href="index.html">&larr; Home</a>
+
+<script>
+  const items = [];
+
+  document.getElementById("add").addEventListener("click", function () {
+    const input = document.getElementById("val");
+    if (input.value.trim() === "") return;
+    items.push(input.value.trim());
+    input.value = "";
+    input.focus();
+  });
+
+  document.getElementById("show").addEventListener("click", function () {
+    const out = document.getElementById("out");
+    out.innerHTML = "";
+    for (let i = 0; i < items.length; i++) {
+      const p = document.createElement("p");
+      p.textContent = "Element " + i + " = " + items[i];
+      out.appendChild(p);
+    }
+  });
+</script>
+</body>
+</html>
